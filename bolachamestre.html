@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colodel Doces · Confeitaria artesanal desde 2003</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAF7F2;--bg2:#F3EDE3;--titulo:#2C1810;--texto:#4A3728;
+  --destaque:#B8733A;--destaque2:#D4924F;--verde:#2E4A30;--creme:#F0E6D3;--ouro:#C9943A;
+  --tr:.55s;--ease:cubic-bezier(.22,1,.36,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--texto);font-size:16px;line-height:1.7;overflow-x:hidden}
+a{text-decoration:none}
+.container{max-width:1160px;margin:0 auto}
+.section{padding:7rem 1.5rem;position:relative;overflow:hidden}
+
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ouro),var(--destaque));z-index:1001;box-shadow:0 0 12px rgba(201,148,58,.5)}
+
+.site-header{width:100%;background:rgba(250,247,242,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(184,115,58,.12);position:sticky;top:0;z-index:100;transition:background var(--tr) ease,box-shadow var(--tr) ease}
+.site-header.scrolled{background:rgba(250,247,242,.97);box-shadow:0 1px 40px rgba(44,24,16,.08)}
+.header-inner{max-width:1160px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.header-logo{display:flex;align-items:center;gap:14px}
+.logo-emblem{width:38px;height:38px;flex-shrink:0}
+.logo-emblem svg{width:100%;height:100%}
+.logo-text{font-family:"Cormorant Garamond",serif;font-size:1.85rem;font-weight:600;font-style:italic;color:var(--titulo);letter-spacing:-.01em;transition:color var(--tr) ease}
+.logo-text span{color:var(--destaque)}
+.header-logo:hover .logo-text{color:var(--destaque)}
+.header-nav{display:flex;align-items:center;gap:2.8rem}
+.header-nav a{color:var(--texto);font-weight:400;font-size:.9rem;letter-spacing:.04em;position:relative;padding:4px 0;transition:color var(--tr) ease}
+.header-nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:var(--destaque);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.header-nav a:hover{color:var(--titulo)}
+.header-nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.header-cta{display:inline-flex;align-items:center;gap:8px;background:var(--titulo);color:var(--creme);padding:11px 26px;border-radius:50px;font-weight:500;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;transition:background .8s ease,transform .8s cubic-bezier(.16,1,.3,1),box-shadow .8s ease}
+.header-cta:hover{background:var(--destaque);transform:translateY(-2px);box-shadow:0 10px 28px rgba(184,115,58,.25);color:var(--creme)}
+.header-hamburger{display:none;background:transparent;border:1px solid rgba(184,115,58,.3);border-radius:50px;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;transition:border-color var(--tr) ease}
+.header-hamburger:hover{border-color:var(--destaque)}
+.header-hamburger span{display:block;width:20px;height:1.5px;background:var(--titulo);transition:transform .4s ease,opacity .4s ease}
+.header-hamburger.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.header-hamburger.active span:nth-child(2){opacity:0}
+.header-hamburger.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{position:fixed;top:0;left:0;width:100%;height:100vh;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{color:var(--titulo);font-family:"Cormorant Garamond",serif;font-size:2.2rem;font-style:italic;font-weight:500;transition:color var(--tr) ease}
+.mobile-menu a:hover{color:var(--destaque)}
+.mobile-menu .header-cta{font-family:"DM Sans",sans-serif;font-style:normal;font-size:.9rem;margin-top:.5rem}
+.mobile-menu-close{position:absolute;top:28px;right:28px;background:transparent;border:1px solid rgba(184,115,58,.3);width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--titulo);border-radius:50%;cursor:pointer;transition:background var(--tr) ease,color var(--tr) ease,border-color var(--tr) ease}
+.mobile-menu-close:hover{background:var(--destaque);color:#fff;border-color:var(--destaque)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
+.hero-bg-wrap{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg{position:absolute;top:-15%;left:0;right:0;bottom:-15%;background:url("https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=2000&q=90") center/cover no-repeat;will-change:transform}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(165deg,rgba(20,10,5,.62) 0%,rgba(40,22,10,.72) 50%,rgba(20,10,5,.65) 100%)}
+.hero-overlay2{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(184,115,58,.18) 0%,transparent 60%)}
+#heroCanvas{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.7}
+.hero-lines{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.hero-line{position:absolute;background:linear-gradient(to bottom,transparent,rgba(201,148,58,.3),transparent);width:1px;animation:lineRise linear infinite}
+.hl1{left:12%;height:280px;animation-duration:6s;top:20%}
+.hl2{left:88%;height:180px;animation-duration:9s;animation-delay:2s;top:40%}
+.hl3{left:30%;height:200px;animation-duration:7.5s;animation-delay:4s;top:10%}
+.hl4{left:70%;height:240px;animation-duration:8s;animation-delay:1.5s;top:55%}
+.hero-circles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.hero-circle{position:absolute;border-radius:50%;border:1px solid rgba(201,148,58,.15);animation:circlePulse ease-in-out infinite}
+.hc1{width:600px;height:600px;top:50%;left:50%;margin:-300px 0 0 -300px;animation-duration:8s}
+.hc2{width:400px;height:400px;top:50%;left:50%;margin:-200px 0 0 -200px;border-color:rgba(201,148,58,.2);animation-duration:6s;animation-delay:1s}
+.hc3{width:820px;height:820px;top:50%;left:50%;margin:-410px 0 0 -410px;border-color:rgba(201,148,58,.08);animation-duration:12s;animation-delay:2s}
+.hero-content{position:relative;z-index:5;max-width:900px;padding:2rem 1.5rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,.55);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.6rem;opacity:0;animation:fadeUp .8s .3s ease both}
+.hero-eyebrow::before,.hero-eyebrow::after{content:"";width:32px;height:1px;background:rgba(201,148,58,.5)}
+.hero-h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(3.2rem,8vw,6.8rem);color:#fff;line-height:1.0;margin-bottom:.6rem;opacity:0;animation:fadeUp .9s .5s ease both;letter-spacing:-.02em;text-shadow:0 2px 40px rgba(0,0,0,.55),0 0 80px rgba(0,0,0,.35)}
+.hero-h1 em{font-style:italic;color:var(--destaque2);position:relative;display:inline-block}
+.hero-h1 em::after{content:"";position:absolute;left:0;bottom:.05em;width:100%;height:6px;background:rgba(212,146,79,.22);z-index:-1}
+.hero-h1-line2{display:block;font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:400;font-style:italic;color:rgba(255,255,255,.55);letter-spacing:.01em;margin-top:.4rem}
+.hero-sub{font-size:clamp(.95rem,1.8vw,1.15rem);color:rgba(255,255,255,.78);margin:1.2rem auto 2rem;max-width:540px;font-weight:300;opacity:0;animation:fadeUp .9s .7s ease both;line-height:1.75;text-shadow:0 1px 18px rgba(0,0,0,.5)}
+.hero-stats{display:flex;align-items:stretch;justify-content:center;margin:0 auto 2.4rem;opacity:0;animation:fadeUp .9s .85s ease both;max-width:560px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;backdrop-filter:blur(10px);overflow:hidden}
+.hero-stat{flex:1;padding:1.1rem .8rem;text-align:center;position:relative}
+.hero-stat+.hero-stat::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:rgba(255,255,255,.12)}
+.hero-stat-num{font-family:"Cormorant Garamond",serif;font-size:1.85rem;font-weight:600;color:var(--destaque2);line-height:1;display:block;margin-bottom:.15rem}
+.hero-stat-label{font-size:.68rem;color:rgba(255,255,255,.48);letter-spacing:.1em;text-transform:uppercase;font-weight:300;line-height:1.3}
+.hero-btns{display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s 1s ease both}
+.btn-hero-primary{display:inline-flex;align-items:center;gap:.6rem;background:var(--destaque);color:#fff;font-weight:500;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;padding:1rem 2.4rem;border-radius:50px;transition:background var(--tr) ease,transform var(--tr) var(--ease),box-shadow var(--tr) ease}
+.btn-hero-primary:hover{background:var(--ouro);transform:translateY(-3px);box-shadow:0 16px 40px rgba(184,115,58,.35);color:#fff}
+.btn-hero-secondary{display:inline-flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.82);font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.8rem;border:1px solid rgba(255,255,255,.28);border-radius:50px;transition:color var(--tr) ease,border-color var(--tr) ease,background var(--tr) ease}
+.btn-hero-secondary:hover{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.07)}
+.hero-scroll{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fadeUp 1s 1.4s ease both}
+.hero-scroll span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(201,148,58,.5),transparent);position:relative;overflow:hidden}
+.scroll-line::after{content:"";position:absolute;top:-50px;left:0;width:100%;height:100%;background:var(--ouro);animation:scrollAnim 2s ease infinite}
+
+/* RIBBON */
+.hero-ribbon{background:var(--titulo);padding:1.05rem 0;overflow:hidden;position:relative;z-index:10}
+.hero-ribbon::before,.hero-ribbon::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
+.hero-ribbon::before{left:0;background:linear-gradient(to right,var(--titulo),transparent)}
+.hero-ribbon::after{right:0;background:linear-gradient(to left,var(--titulo),transparent)}
+.hero-ribbon-track{display:flex;white-space:nowrap;animation:ribbonSlide 22s linear infinite}
+.hero-ribbon-item{display:inline-flex;align-items:center;gap:.9rem;padding:0 2.8rem;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:300;flex-shrink:0}
+.hero-ribbon-item .dot{width:3px;height:3px;border-radius:50%;background:var(--destaque2);opacity:.7}
+
+/* VANTAGENS */
+.vantagens-section{background:linear-gradient(175deg,var(--bg) 0%,var(--creme) 100%);position:relative;overflow:hidden}
+.vantagens-deco{position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;border:1px solid rgba(184,115,58,.08);animation:decoRotate 40s linear infinite;pointer-events:none}
+.vantagens-deco::before{content:"";position:absolute;top:80px;left:80px;right:80px;bottom:80px;border-radius:50%;border:1px solid rgba(184,115,58,.05)}
+.vantagens-deco-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--destaque);top:0;left:50%;margin-left:-4px;box-shadow:0 0 20px rgba(184,115,58,.5)}
+.vantagens-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:5rem}
+.sec-label{display:block;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--destaque);margin-bottom:.9rem}
+.vantagens-header-left h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.4rem,4vw,3.4rem);color:var(--titulo);line-height:1.1;margin-bottom:1.4rem}
+.vantagens-header-left h2 em{font-style:italic;color:var(--destaque)}
+.vantagens-header-left p{color:var(--texto);opacity:.75;font-size:.95rem;margin-bottom:1.8rem;line-height:1.8}
+.vantagens-img-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:1rem}
+.vimg{border-radius:12px;overflow:hidden;position:relative}
+.vimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.vimg:hover img{transform:scale(1.025)}
+.vimg-1{grid-row:1/3;height:300px}
+.vimg-2{height:140px}
+.vimg-3{height:140px}
+.vimg-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(44,24,16,.3),transparent 50%)}
+.beneficios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:4rem}
+.beneficio-card{padding:2.4rem 2rem;border:1px solid rgba(184,115,58,.1);border-radius:16px;position:relative;overflow:hidden;background:rgba(255,255,255,.5);transition:transform .9s cubic-bezier(.16,1,.3,1),box-shadow .9s ease,border-color .9s ease}
+.beneficio-card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--destaque),var(--ouro));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.beneficio-card:hover{transform:translateY(-4px);border-color:rgba(184,115,58,.2);box-shadow:0 16px 40px rgba(44,24,16,.06)}
+.beneficio-card:hover::after{transform:scaleX(1)}
+.beneficio-icon{font-size:2.4rem;margin-bottom:1.3rem;display:block;transition:transform .6s var(--ease)}
+.beneficio-card:hover .beneficio-icon{transform:scale(1.08) rotate(-3deg)}
+.beneficio-card h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.3rem;color:var(--titulo);margin-bottom:.6rem}
+.beneficio-card p{font-size:.88rem;color:var(--texto);opacity:.72;line-height:1.7}
+.anos-badge{display:flex;align-items:center;gap:2.5rem;background:var(--titulo);color:#fff;border-radius:16px;padding:2.5rem 3rem;position:relative;overflow:hidden}
+.anos-badge-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=1200&q=60") center/cover;opacity:.08;mix-blend-mode:luminosity}
+.anos-num{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:5rem;color:var(--destaque2);line-height:1;flex-shrink:0;position:relative;z-index:1}
+.anos-divider{width:1px;height:70px;background:rgba(255,255,255,.15);flex-shrink:0;position:relative;z-index:1}
+.anos-txt{position:relative;z-index:1}
+.anos-txt strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:500;margin-bottom:.4rem;color:rgba(255,255,255,.95)}
+.anos-txt span{font-size:.9rem;color:rgba(255,255,255,.6);font-weight:300}
+
+/* GALERIA UMA FILA */
+.galeria-section{background:var(--bg2);position:relative;overflow:hidden;padding:5rem 0}
+.galeria-header{text-align:center;padding:0 1.5rem;margin-bottom:3rem}
+.galeria-header h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2rem,4vw,3rem);color:var(--titulo);margin-bottom:.6rem}
+.galeria-header p{color:var(--texto);opacity:.65;font-size:.95rem}
+.galeria-fade-wrap{position:relative;overflow:hidden}
+.galeria-fade-wrap::before,.galeria-fade-wrap::after{content:"";position:absolute;top:0;bottom:0;width:140px;z-index:2;pointer-events:none}
+.galeria-fade-wrap::before{left:0;background:linear-gradient(to right,var(--bg2),transparent)}
+.galeria-fade-wrap::after{right:0;background:linear-gradient(to left,var(--bg2),transparent)}
+.galeria-strip{overflow:hidden}
+.galeria-track{display:flex;gap:1.2rem;will-change:transform}
+.galeria-strip:hover .galeria-track{animation-play-state:paused}
+.galeria-item{flex-shrink:0;width:270px;height:190px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer}
+.galeria-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.5s cubic-bezier(.16,1,.3,1)}
+.galeria-item:hover img{transform:scale(1.03)}
+.galeria-item-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(44,24,16,.55),transparent 50%);opacity:0;transition:opacity .6s ease}
+.galeria-item:hover .galeria-item-overlay{opacity:1}
+.galeria-item-label{position:absolute;bottom:0;left:0;right:0;padding:1rem;color:#fff;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;transform:translateY(6px);opacity:0;transition:transform .55s var(--ease),opacity .55s ease}
+.galeria-item:hover .galeria-item-label{transform:translateY(0);opacity:1}
+
+/* CATALOGO */
+.catalogo{background:#fff;position:relative}
+.catalogo-deco-left{position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,transparent,var(--destaque),transparent)}
+.catalogo-intro{text-align:center;max-width:640px;margin:0 auto 3.5rem}
+.catalogo-intro h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2rem,4vw,3rem);color:var(--titulo);line-height:1.15;margin-bottom:.8rem}
+.catalogo-intro p{font-size:.95rem;color:var(--texto);opacity:.7}
+.catalog-menu{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin:0 auto 3.5rem;max-width:820px}
+.catalog-tab{border:1px solid rgba(184,115,58,.2);background:transparent;color:var(--titulo);border-radius:50px;padding:.65rem 1.4rem;font-family:"DM Sans",sans-serif;font-weight:400;font-size:.85rem;letter-spacing:.04em;cursor:pointer;white-space:nowrap;transition:background var(--tr) ease,border-color var(--tr) ease,color var(--tr) ease,transform var(--tr) var(--ease),box-shadow var(--tr) ease}
+.catalog-tab:hover{background:rgba(184,115,58,.07);border-color:rgba(184,115,58,.35);transform:translateY(-1px);box-shadow:0 4px 14px rgba(184,115,58,.1)}
+.catalog-tab.active{background:var(--titulo);color:var(--creme);border-color:var(--titulo)}
+.categoria-bloco{display:none}
+.categoria-bloco.active{display:block;animation:catalogFade .45s ease both}
+.categoria-titulo{display:flex;align-items:center;gap:1rem;font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:500;color:var(--titulo);margin-bottom:2rem;padding-bottom:.8rem;border-bottom:1px solid rgba(184,115,58,.15)}
+.cat-badge{background:rgba(184,115,58,.1);color:var(--destaque);font-family:"DM Sans",sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .75rem;border-radius:50px;border:1px solid rgba(184,115,58,.2)}
+.produtos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem}
+.produto-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(184,115,58,.1);display:flex;flex-direction:column;position:relative;transition:transform .9s cubic-bezier(.16,1,.3,1),box-shadow .9s ease,border-color .9s ease}
+.produto-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(44,24,16,.08);border-color:rgba(184,115,58,.2)}
+.produto-img-wrap{width:100%;height:180px;overflow:hidden;position:relative;background:var(--bg2)}
+.produto-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.produto-card:hover .produto-img-wrap img{transform:scale(1.03)}
+.produto-img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(44,24,16,.18) 100%)}
+.produto-card-ribbon{display:none}
+.produto-card[data-destaque] .produto-card-ribbon{display:block;position:absolute;top:14px;left:0;background:var(--destaque);color:#fff;font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.3rem 1.4rem .3rem .8rem;z-index:5;clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%)}
+.produto-info{padding:1.2rem 1.3rem 1.4rem;flex:1;display:flex;flex-direction:column}
+.produto-nome{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.1rem;color:var(--titulo);margin-bottom:.3rem;line-height:1.25}
+.produto-desc{font-size:.82rem;color:var(--texto);opacity:.65;line-height:1.6;margin-bottom:.9rem;flex:1}
+.produto-preco-bloco{margin-bottom:1rem;padding-top:.5rem;border-top:1px solid rgba(184,115,58,.12)}
+.produto-preco-principal{display:flex;align-items:baseline;gap:.3rem;margin-bottom:.2rem}
+.produto-preco-valor{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.5rem;color:var(--destaque);line-height:1}
+.produto-preco-unidade{font-size:.8rem;color:var(--destaque);opacity:.7}
+.produto-preco-caixa{font-size:.75rem;color:var(--texto);opacity:.55;line-height:1.4}
+.produto-preco-caixa strong{font-weight:500;color:var(--titulo);opacity:.8}
+.produto-preco-bloco.duas-opcoes .produto-preco-opcao+.produto-preco-opcao{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed rgba(184,115,58,.2)}
+.btn-encomendar{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:transparent;border:1px solid rgba(184,115,58,.4);color:var(--destaque);font-weight:500;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:.65rem 1.2rem;border-radius:50px;cursor:pointer;transition:background .8s ease,color .8s ease,border-color .8s ease,transform .8s cubic-bezier(.16,1,.3,1),box-shadow .8s ease}
+.btn-encomendar:hover{background:var(--titulo);color:var(--creme);border-color:var(--titulo);transform:translateY(-2px);box-shadow:0 8px 22px rgba(44,24,16,.13)}
+
+/* INFO COMERCIAL */
+.info-comercial{background:var(--verde);color:#fff;position:relative;overflow:hidden}
+.info-comercial-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=1600&q=60") center/cover;opacity:.06;mix-blend-mode:luminosity}
+.info-comercial-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0px,rgba(255,255,255,.015) 1px,transparent 1px,transparent 12px);pointer-events:none}
+.info-comercial-header{text-align:center;margin-bottom:4rem;position:relative;z-index:1}
+.info-comercial .sec-label{color:var(--destaque2)}
+.info-comercial h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.2rem,4vw,3.2rem);color:#fff;line-height:1.15;margin-bottom:1rem}
+.info-comercial-desc{font-size:.98rem;color:rgba(255,255,255,.65);max-width:560px;margin:0 auto;font-weight:300}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3.5rem;position:relative;z-index:1}
+.info-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:2.2rem 1.8rem;position:relative;overflow:hidden;transition:background .9s ease,transform .9s cubic-bezier(.16,1,.3,1),border-color .9s ease}
+.info-card::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--destaque),var(--ouro));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.info-card:hover{background:rgba(255,255,255,.09);transform:translateY(-4px);border-color:rgba(255,255,255,.14)}
+.info-card:hover::after{transform:scaleX(1)}
+.info-icon-wrap{font-size:2rem;margin-bottom:1.2rem;display:block}
+.info-card h4{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.25rem;color:var(--destaque2);margin-bottom:.6rem}
+.info-card p{font-size:.88rem;color:rgba(255,255,255,.68);line-height:1.7;font-weight:300}
+.info-cta-wrap{text-align:center;position:relative;z-index:1}
+.btn-cta{display:inline-flex;align-items:center;gap:.6rem;background:var(--destaque);color:#fff;font-weight:500;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;padding:1rem 2.2rem;border-radius:50px;border:none;cursor:pointer;transition:background var(--tr) ease,transform var(--tr) var(--ease),box-shadow var(--tr) ease}
+.btn-cta:hover{background:var(--ouro);transform:translateY(-2px);box-shadow:0 14px 36px rgba(184,115,58,.28);color:#fff}
+.btn-cta-outline{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn-cta-outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55);color:#fff;box-shadow:none}
+
+/* DEPOIMENTOS */
+.prova-social{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);position:relative;overflow:hidden}
+.prova-social-header{text-align:center;margin-bottom:4rem}
+.prova-social-header h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2rem,4vw,3rem);color:var(--titulo);line-height:1.15;margin-bottom:.8rem}
+.prova-social-header p{color:var(--texto);opacity:.65;max-width:520px;margin:0 auto}
+.carousel-wrapper{position:relative;max-width:900px;margin:0 auto 4rem}
+.carousel-track-outer{overflow:hidden;border-radius:16px}
+.carousel-track{display:flex;transition:transform .6s var(--ease);will-change:transform}
+.depo-card{background:#fff;border-radius:16px;padding:3rem 3.5rem 2.5rem;border:1px solid rgba(184,115,58,.12);position:relative;overflow:hidden;flex:0 0 100%;width:100%}
+.depo-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--destaque),var(--ouro))}
+.depo-quote{font-family:"Cormorant Garamond",serif;font-size:5rem;color:rgba(184,115,58,.12);line-height:1;position:absolute;top:1.5rem;left:2.5rem;font-style:italic}
+.depo-stars{display:flex;gap:.3rem;margin-bottom:1.3rem}
+.depo-star{color:var(--ouro);font-size:1rem}
+.depo-texto{font-family:"Cormorant Garamond",serif;font-size:1.22rem;font-style:italic;color:var(--titulo);line-height:1.75;margin-bottom:1.8rem;font-weight:400}
+.depo-autor{display:flex;align-items:center;gap:1rem;border-top:1px solid rgba(184,115,58,.1);padding-top:1.3rem}
+.depo-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--destaque),var(--titulo));display:flex;align-items:center;justify-content:center;font-weight:500;font-size:.88rem;color:#fff;flex-shrink:0}
+.depo-nome{font-weight:500;font-size:.94rem;color:var(--titulo)}
+.depo-local{font-size:.8rem;color:var(--texto);opacity:.55}
+.carousel-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:2rem}
+.carousel-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(184,115,58,.25);background:#fff;color:var(--titulo);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(44,24,16,.05);transition:background var(--tr) ease,border-color var(--tr) ease,color var(--tr) ease,transform var(--tr) var(--ease),box-shadow var(--tr) ease}
+.carousel-btn:hover{background:var(--titulo);border-color:var(--titulo);color:#fff;transform:scale(1.06);box-shadow:0 8px 24px rgba(44,24,16,.12)}
+.carousel-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.carousel-dots{display:flex;gap:.5rem}
+.carousel-dot{width:6px;height:6px;border-radius:50%;background:rgba(184,115,58,.2);border:none;padding:0;cursor:pointer;transition:all .45s ease}
+.carousel-dot.active{background:var(--destaque);width:22px;border-radius:3px}
+.selos-grid{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:4rem}
+.selo{display:flex;align-items:center;gap:.7rem;background:#fff;border:1px solid rgba(184,115,58,.15);border-radius:50px;padding:.8rem 1.5rem;font-weight:400;font-size:.88rem;color:var(--titulo);letter-spacing:.02em;transition:transform .9s cubic-bezier(.16,1,.3,1),border-color .9s ease,box-shadow .9s ease}
+.selo:hover{transform:translateY(-3px);border-color:rgba(184,115,58,.3);box-shadow:0 10px 28px rgba(44,24,16,.07)}
+.selo-emoji{font-size:1.1rem}
+
+/* CHAMADA FINAL */
+.chamada-final{background:var(--titulo);color:#fff;position:relative;overflow:hidden;padding:8rem 1.5rem}
+.chamada-final-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=1800&q=70") center/cover;opacity:.06;mix-blend-mode:luminosity}
+.chamada-final-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cfl{position:absolute;background:linear-gradient(to right,transparent,rgba(201,148,58,.15),transparent);height:1px;width:100%;animation:lineSlide linear infinite}
+.cfl1{top:20%;animation-duration:8s}
+.cfl2{top:50%;animation-duration:11s;animation-delay:3s}
+.cfl3{top:80%;animation-duration:9s;animation-delay:6s}
+.chamada-final-card{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.chamada-final-card .sec-label{color:var(--destaque2)}
+.chamada-final-card h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2rem,4vw,3.4rem);color:#fff;line-height:1.15;margin-bottom:1.2rem}
+.chamada-final-card h2 em{font-style:italic;color:var(--destaque2)}
+.chamada-final-card p{font-size:1rem;color:rgba(255,255,255,.65);line-height:1.8;max-width:580px;margin:0 auto 2.5rem;font-weight:300}
+.chamada-final-icons{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.chamada-final-icon{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:rgba(255,255,255,.8);font-weight:300}
+.chamada-final-icon span{font-size:1.3rem}
+
+/* FOOTER */
+.site-footer{background:#1A0E09;color:rgba(255,255,255,.6);padding:4rem 1.5rem 2rem}
+.footer-inner{max-width:1160px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-logo-text{font-family:"Cormorant Garamond",serif;font-size:1.8rem;font-style:italic;font-weight:500;color:#fff;display:block;margin-bottom:1rem}
+.footer-logo-text span{color:var(--destaque2)}
+.footer-desc{font-size:.85rem;line-height:1.7;opacity:.7;font-weight:300}
+.footer-tagline{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1rem;color:rgba(255,255,255,.35);margin-top:.8rem}
+.site-footer h4{color:rgba(255,255,255,.5);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.2rem;font-weight:400}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer ul li{margin-bottom:.7rem}
+.site-footer ul li a{color:rgba(255,255,255,.55);font-size:.88rem;font-weight:300;transition:color var(--tr) ease}
+.site-footer ul li a:hover{color:var(--destaque2)}
+.footer-info p{font-size:.85rem;margin-bottom:.6rem;font-weight:300}
+.footer-divider{border-top:1px solid rgba(255,255,255,.06);margin:2rem 0 1.5rem}
+.footer-copy{text-align:center;font-size:.75rem;opacity:.4}
+.wpp-float{position:fixed;bottom:2rem;right:2rem;z-index:999;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(37,211,102,.35);animation:wppPulse 2.8s ease-in-out infinite;transition:transform .45s var(--ease),box-shadow .45s ease}
+.wpp-float:hover{transform:scale(1.09);box-shadow:0 14px 42px rgba(37,211,102,.45)}
+.wpp-float svg{width:28px;height:28px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .8s ease,transform .8s var(--ease)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .8s ease,transform .8s var(--ease)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.stagger-item{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s var(--ease)}
+.stagger-item.visible{opacity:1;transform:translateY(0)}
+
+/* KEYFRAMES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineRise{0%{opacity:0;transform:translateY(0)}40%{opacity:.8}100%{opacity:0;transform:translateY(-300px)}}
+@keyframes circlePulse{0%,100%{opacity:.7}50%{opacity:.3}}
+@keyframes scrollAnim{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
+@keyframes decoRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes catalogFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineSlide{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes wppPulse{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.35),0 0 0 0 rgba(37,211,102,.2)}50%{box-shadow:0 8px 32px rgba(37,211,102,.35),0 0 0 12px rgba(37,211,102,0)}}
+
+@keyframes ribbonSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){.header-nav{display:none}.header-hamburger{display:flex}.vantagens-header{grid-template-columns:1fr;gap:2.5rem}.beneficios-grid{grid-template-columns:1fr 1fr}.info-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.header-inner{padding:16px 22px}.header-cta{display:none}.hero-stats{flex-direction:column}.hero-stat+.hero-stat::before{top:0;bottom:auto;left:20%;right:20%;width:auto;height:1px}}
+@media(max-width:640px){.section{padding:5rem 1.2rem}.hero{min-height:90vh}.beneficios-grid{grid-template-columns:1fr}.anos-badge{flex-direction:column;text-align:center;gap:1.2rem}.anos-divider{width:50px;height:1px}.info-grid{grid-template-columns:1fr}.depo-card{padding:2rem 1.5rem 1.8rem}.chamada-final{padding:6rem 1.2rem}.chamada-final-icons{gap:1.5rem}.vimg-1{height:200px}.footer-grid{grid-template-columns:1fr}.galeria-item{width:210px;height:150px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero-eyebrow,
+.hero-h1,
+.hero-sub,
+.hero-stats,
+.hero-btns,
+.hero-scroll {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#" class="header-logo">
+      <svg class="logo-emblem" viewBox="0 0 38 38" fill="none">
+        <circle cx="19" cy="19" r="18" stroke="#B8733A" stroke-width="1"/>
+        <path d="M19 8 C14 8 10 12 10 17 C10 22 13 25 17 26 L17 30 L21 30 L21 26 C25 25 28 22 28 17 C28 12 24 8 19 8Z" fill="#B8733A" opacity=".18"/>
+        <circle cx="19" cy="17" r="5" fill="#B8733A" opacity=".6"/>
+        <path d="M14 28 Q19 32 24 28" stroke="#B8733A" stroke-width="1" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="logo-text">Col<span>o</span>del</span>
+    </a>
+    <nav class="header-nav">
+      <a href="#vantagens">Diferenciais</a>
+      <a href="#catalogo">Cardápio</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="#contato" class="header-cta">Fazer Pedido</a>
+    <button class="header-hamburger" id="hamburgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+  <a href="#vantagens" class="mobile-link">Diferenciais</a>
+  <a href="#catalogo" class="mobile-link">Cardápio</a>
+  <a href="#galeria" class="mobile-link">Galeria</a>
+  <a href="#contato" class="mobile-link">Contato</a>
+  <a href="#contato" class="header-cta mobile-link">Fazer Pedido</a>
+</div>
+
+<main>
+
+<section class="hero">
+  <div class="hero-bg-wrap">
+    <div class="hero-bg" id="heroBgEl"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-overlay2"></div>
+  </div>
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-lines">
+    <div class="hero-line hl1"></div><div class="hero-line hl2"></div>
+    <div class="hero-line hl3"></div><div class="hero-line hl4"></div>
+  </div>
+  <div class="hero-circles">
+    <div class="hero-circle hc1"></div><div class="hero-circle hc2"></div><div class="hero-circle hc3"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-h1">
+      A confeitaria que faz<br>você <em>se apaixonar</em>
+    
+    </h1>
+  
+  </div>
+</section>
+
+<div class="hero-ribbon">
+  <div class="hero-ribbon-track">
+    <span class="hero-ribbon-item"><span class="dot"></span>Biscoitos Artesanais</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Cookies Premium</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Pão de Mel</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Broa de Granola</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Crocante de Amendoim</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Torradas Gourmet</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Linha Salgada</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Feito com Amor</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Entrega para todo o Brasil</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Biscoitos Artesanais</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Cookies Premium</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Pão de Mel</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Broa de Granola</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Crocante de Amendoim</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Torradas Gourmet</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Linha Salgada</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Feito com Amor</span>
+    <span class="hero-ribbon-item"><span class="dot"></span>Entrega para todo o Brasil</span>
+  </div>
+</div>
+
+<section class="section vantagens-section reveal" id="vantagens">
+  <div class="vantagens-deco"><div class="vantagens-deco-dot"></div></div>
+  <div class="container">
+    <div class="vantagens-header">
+      <div class="vantagens-header-left reveal-left">
+        <span class="sec-label">Por que escolher a Colodel</span>
+        <h2>Mais que doces,<br><em>momentos inesquecíveis.</em></h2>
+        <p>Cada peça sai das nossas mãos direto para a sua mesa. Sem conservantes, sem atalhos. A Colodel nasceu da paixão por confeitaria honesta, aquela que você sente já na primeira mordida.</p>
+        <a href="#catalogo" class="btn-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          Explorar o cardápio
+        </a>
+      </div>
+      <div class="vantagens-header-right reveal-right">
+        <div class="vantagens-img-grid">
+          <div class="vimg vimg-1"><img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?w=600&q=85" alt="Confeitaria" loading="lazy"><div class="vimg-overlay"></div></div>
+          <div class="vimg vimg-2"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=85" alt="Cookies" loading="lazy"><div class="vimg-overlay"></div></div>
+          <div class="vimg vimg-3"><img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400&q=85" alt="Biscoitos" loading="lazy"><div class="vimg-overlay"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="beneficios-grid">
+      <div class="beneficio-card stagger-item"><span class="beneficio-icon">🎂</span><h3>Receitas de família, aperfeiçoadas</h3><p>Técnicas modernas aliadas a receitas passadas de geração em geração. O resultado é aquele sabor que aquece a alma.</p></div>
+      <div class="beneficio-card stagger-item"><span class="beneficio-icon">💬</span><h3>Pedido sem complicação</h3><p>Atendemos pelo WhatsApp com agilidade e carinho. Montamos kits personalizados e confirmamos tudo rapidinho.</p></div>
+      <div class="beneficio-card stagger-item"><span class="beneficio-icon">🎁</span><h3>Embalagem que encanta</h3><p>Apresentação impecável, prontos para presentear, servir em eventos ou exibir no balcão da sua loja.</p></div>
+    </div>
+    <div class="anos-badge reveal">
+      <div class="anos-badge-bg"></div>
+      <span class="anos-num"><span id="counterYears">0</span>+</span>
+      <div class="anos-divider"></div>
+      <div class="anos-txt">
+        <strong>Anos fazendo doces com alma</strong>
+        <span>Mais de 20 anos de confeitaria artesanal. Uma tradição que você sente no sabor e na dedicação de cada peça.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="galeria-section" id="galeria">
+  <div class="galeria-header reveal">
+    <span class="sec-label">Nossa confeitaria em imagens</span>
+    <h2>Feito com amor,<br>entregue com beleza</h2>
+    <p>Cada peça é preparada artesanalmente com ingredientes selecionados</p>
+  </div>
+  <div class="galeria-fade-wrap">
+    <div class="galeria-strip">
+      <div class="galeria-track">
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500&q=80" alt="Biscoitos" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Biscoitos artesanais</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=80" alt="Cookies" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Cookies premium</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=500&q=80" alt="Broa" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Broa artesanal</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=80" alt="Doces" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Linha doce</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=80" alt="Pão de mel" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Pão de mel</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=500&q=80" alt="Crocante" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Crocante</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1571506165871-ee72a35bc9d4?w=500&q=80" alt="Tradição" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Tradição</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?w=500&q=80" alt="Confeitaria" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Feito à mão</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500&q=80" alt="Biscoitos" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Biscoitos artesanais</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=80" alt="Cookies" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Cookies premium</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=500&q=80" alt="Broa" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Broa artesanal</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=80" alt="Doces" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Linha doce</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=80" alt="Pão de mel" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Pão de mel</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=500&q=80" alt="Crocante" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Crocante</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1571506165871-ee72a35bc9d4?w=500&q=80" alt="Tradição" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Tradição</div></div>
+        <div class="galeria-item"><img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?w=500&q=80" alt="Confeitaria" loading="lazy"><div class="galeria-item-overlay"></div><div class="galeria-item-label">Feito à mão</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section catalogo reveal" id="catalogo">
+  <div class="catalogo-deco-left"></div>
+  <div class="container">
+    <div class="catalogo-intro">
+      <span class="sec-label">Nosso cardápio</span>
+      <h2>Do clássico ao exclusivo,<br>tem o doce perfeito para você</h2>
+      <p>Para presentear, adoçar seu evento ou abastecer sua vitrine.</p>
+    </div>
+    <div class="catalog-menu">
+      <button class="catalog-tab active" data-filter="todos">🍰 Todos</button>
+      <button class="catalog-tab" data-filter="mais-vendidos">🏆 Mais pedidos</button>
+      <button class="catalog-tab" data-filter="doce">🍯 Linha doce</button>
+      <button class="catalog-tab" data-filter="cookies">✨ Cookies premium</button>
+      <button class="catalog-tab" data-filter="salgado">🧂 Linha salgada</button>
+    </div>
+
+    <div class="categoria-bloco active" data-category="mais-vendidos">
+      <div class="categoria-titulo">🏆 Mais Pedidos <span class="cat-badge">Carro-chefe</span></div>
+      <div class="produtos-grid">
+        <div class="produto-card stagger-item" data-destaque><span class="produto-card-ribbon">⭐ Destaque</span><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=500&q=85" alt="Broa de Granola" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Broa de Granola Artesanal</p><p class="produto-desc">A queridinha da casa. Crocante por fora, macia por dentro, quem experimenta não consegue parar.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">Consulte</span></div><p class="produto-preco-caixa">Preço sob consulta</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?w=500&q=85" alt="Crocante de Amendoim" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Crocante de Amendoim</p><p class="produto-desc">Textura irresistível, amendoim selecionado e aquele crocante que ninguém esquece.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 36,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>2,5 kg</strong> · Total R$ 90,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=85" alt="Diamante de Goiaba" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Diamante de Goiaba</p><p class="produto-desc">Massa amanteigada recheada com goiabada cremosa. Visual elegante, sabor de infância.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 35,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>4 kg</strong> · Total R$ 140,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=85" alt="Pão de Mel" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Pão de Mel Colodel</p><p class="produto-desc">O clássico reinventado. Recheio cremoso, cobertura de chocolate, a sobremesa que impressiona.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 44,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 132,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+      </div>
+    </div>
+
+    <div class="categoria-bloco" data-category="doce">
+      <div class="categoria-titulo">🍯 Linha Doce <span class="cat-badge">Clássicos artesanais</span></div>
+      <div class="produtos-grid">
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500&q=85" alt="Sequilho" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Sequilho de Maracujá</p><p class="produto-desc">Delicado e refrescante. A acidez suave equilibra a leveza da massa artesanal.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 30,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>2,5 kg</strong> · Total R$ 75,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=85" alt="Rosquinha" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Rosquinha de Flocos</p><p class="produto-desc">Levinha, delicada e com aquele crunch irresistível. Perfeita para qualquer momento.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 30,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>2,5 kg</strong> · Total R$ 75,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=500&q=85" alt="Broa de Fubá" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Broa de Fubá com Erva-doce</p><p class="produto-desc">Sem glúten, com sabor autêntico de festa junina. Uma opção especial que todo mundo adora.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 32,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>2,5 kg</strong> · Total R$ 80,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1571506165871-ee72a35bc9d4?w=500&q=85" alt="Bolinho" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Bolinho de Doce de Leite</p><p class="produto-desc">Sabor concentrado de doce de leite numa textura artesanal única. Vicia na primeira mordida.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 31,96</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>2,5 kg</strong> · Total R$ 79,90</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?w=500&q=85" alt="Biscoito" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Biscoito de Leite Condensado</p><p class="produto-desc">Levíssimo e irresistível. Desmancha na boca e conquista qualquer paladar.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 32,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>2,5 kg</strong> · Total R$ 80,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=85" alt="Amanteigado" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Amanteigado com Castanha</p><p class="produto-desc">Manteiga premium e castanhas selecionadas. Um clássico refinado para qualquer ocasião.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 39,90</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>4 kg</strong> · Total R$ 159,60</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=85" alt="Pão de Mel" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Pão de Mel Colodel</p><p class="produto-desc">Recheado e coberto com chocolate. O presente perfeito e a sobremesa que ninguém recusa.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 44,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 132,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=500&q=85" alt="Moleque Coberto" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Moleque Coberto</p><p class="produto-desc">Pé de moleque com cobertura de chocolate. Disponível em duas opções para revenda.</p><div class="produto-preco-bloco duas-opcoes"><div class="produto-preco-opcao"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 45,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 135,00</p></div><div class="produto-preco-opcao"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 42,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>4 kg</strong> · Total R$ 168,00</p></div></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+      </div>
+    </div>
+
+    <div class="categoria-bloco" data-category="cookies">
+      <div class="categoria-titulo">✨ Cookies Premium <span class="cat-badge">Linha especial</span></div>
+      <div class="produtos-grid">
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=85" alt="Cookie Cranberry" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Cookie de Cranberry</p><p class="produto-desc">Frutas vermelhas com massa artesanal. Sofisticado e completamente viciante.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 42,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>4 kg</strong> · Total R$ 168,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500&q=85" alt="Cookie Banana" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Cookie de Banana</p><p class="produto-desc">Banana madura caramelizada na massa. Artesanal, nutritivo e cheio de personalidade.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 42,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>4 kg</strong> · Total R$ 168,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=500&q=85" alt="Cookie 4 Graos" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Cookie 4 Grãos</p><p class="produto-desc">Blend exclusivo de quatro grãos selecionados. Crocante, nutritivo e perfeito com café.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 42,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>4 kg</strong> · Total R$ 168,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&q=85" alt="Cookie Amendoas" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Cookie de Amêndoas</p><p class="produto-desc">Amêndoas laminadas sobre massa crocante. O cookie que eleva qualquer vitrine.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 42,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>4 kg</strong> · Total R$ 168,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?w=500&q=85" alt="Cookie Nozes" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Cookie de Nozes</p><p class="produto-desc">Nozes inteiras integradas à massa, com sabor marcante e textura premium.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 42,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>4 kg</strong> · Total R$ 168,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=500&q=85" alt="Cookie Castanhas" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Cookie de Castanhas</p><p class="produto-desc">Castanhas do Pará na medida certa. Saboroso, crocante e perfeito para qualquer hora.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 42,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>4 kg</strong> · Total R$ 168,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+      </div>
+    </div>
+
+    <div class="categoria-bloco" data-category="salgado">
+      <div class="categoria-titulo">🧂 Linha Salgada <span class="cat-badge">Crunchy &amp; torradas</span></div>
+      <div class="produtos-grid">
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1600335895229-6e75511892c8?w=500&q=85" alt="Crunchy Integral" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Crunchy Integral</p><p class="produto-desc">Biscoito integral crocante, levinho e ideal para o lanche do dia a dia.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 37,33</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 112,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=500&q=85" alt="Crunchy Original" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Crunchy Original</p><p class="produto-desc">Salgadinho artesanal no ponto certo. Versátil e que combina com qualquer acompanhamento.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 37,33</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 112,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c8?w=500&q=85" alt="Crunchy Lemon" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Crunchy Lemon Pepper</p><p class="produto-desc">Um toque de limão siciliano e pimenta preta. Moderno, diferente e surpreendente.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 37,33</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 112,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1620574387735-3624d75b2dbc?w=500&q=85" alt="Torrada Alho" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Torrada de Alho</p><p class="produto-desc">Alho tostado na medida certa, crocante e aromático. Combina com tudo.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 28,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 84,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=500&q=85" alt="Torrada Queijo" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Torrada de Queijo</p><p class="produto-desc">Queijo artesanal na receita garante um sabor mais autêntico e irresistível.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 28,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 84,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1558818498-28c1e002b655?w=500&q=85" alt="Torrada Tomate Seco" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Torrada de Tomate Seco</p><p class="produto-desc">Perfil gourmet e sabor concentrado. A opção para quem quer surpreender.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 28,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 84,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=500&q=85" alt="Torrada Ervas" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Torrada de Ervas Finas</p><p class="produto-desc">Blend aromático de ervas finas. Leve, elegante, combina com queijos e patês.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 28,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 84,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+        <div class="produto-card stagger-item"><div class="produto-img-wrap"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c8?w=500&q=85" alt="Torrada Bacon" loading="lazy"></div><div class="produto-info"><p class="produto-nome">Torrada de Bacon</p><p class="produto-desc">Defumado, marcante e com aquele sabor inconfundível. Para os amantes de bons petiscos.</p><div class="produto-preco-bloco"><div class="produto-preco-principal"><span class="produto-preco-valor">R$ 28,00</span><span class="produto-preco-unidade">/ kg</span></div><p class="produto-preco-caixa">Caixa de <strong>3 kg</strong> · Total R$ 84,00</p></div><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-encomendar">Fazer pedido</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section info-comercial reveal">
+  <div class="info-comercial-bg"></div>
+  <div class="info-comercial-pattern"></div>
+  <div class="container">
+    <div class="info-comercial-header">
+      <span class="sec-label">Para revendedores</span>
+      <h2>Abasteça sua loja com<br>qualidade artesanal de verdade</h2>
+      <p class="info-comercial-desc">Tem café, padaria, mercadinho, hotel ou empório? A Colodel oferece condições especiais para parceiros que querem levar o melhor da confeitaria artesanal para seus clientes.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card stagger-item"><span class="info-icon-wrap">🧾</span><h4>Pedido mínimo acessível</h4><p>A partir de R$ 320, com ticket médio de R$ 400. Ideal para negócios de todos os tamanhos.</p></div>
+      <div class="info-card stagger-item"><span class="info-icon-wrap">🚚</span><h4>Entregas programadas</h4><p>Atendemos com regularidade sua região. Consulte frete e prazo diretamente com nossa equipe.</p></div>
+      <div class="info-card stagger-item"><span class="info-icon-wrap">📞</span><h4>Suporte direto e ágil</h4><p>Nossa equipe responde no WhatsApp com fotos, tabela de preços e condições. Sem burocracia.</p></div>
+    </div>
+    <div class="info-cta-wrap">
+      <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-cta btn-cta-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Quero ser parceiro Colodel
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section prova-social reveal">
+  <div class="container">
+    <div class="prova-social-header">
+      <span class="sec-label">Depoimentos</span>
+      <h2>Quem experimenta uma vez,<br>pede toda semana.</h2>
+      <p>Veja o que nossos clientes e parceiros falam sobre a Colodel.</p>
+    </div>
+    <div class="carousel-wrapper" id="carousel">
+      <div class="carousel-track-outer">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="depo-card"><span class="depo-quote">"</span><div class="depo-stars"><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span></div><p class="depo-texto">Os doces da Colodel são simplesmente maravilhosos. Peço toda semana para o café da tarde em casa e minha família adora. Qualidade e sabor que você não encontra em lugar nenhum!</p><div class="depo-autor"><div class="depo-avatar">CM</div><div><p class="depo-nome">Carla Mendonça</p><p class="depo-local">Cliente · São Paulo, SP</p></div></div></div>
+          <div class="depo-card"><span class="depo-quote">"</span><div class="depo-stars"><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span></div><p class="depo-texto">Tenho um café no centro e desde que comecei a revender os produtos da Colodel, as vendas no balcão aumentaram muito. Os clientes sempre perguntam de onde vêm aqueles doces incríveis!</p><div class="depo-autor"><div class="depo-avatar" style="background:linear-gradient(135deg,#C68A53,#2e3d31)">RF</div><div><p class="depo-nome">Rafael Fontes</p><p class="depo-local">Café Central · Campinas, SP</p></div></div></div>
+          <div class="depo-card"><span class="depo-quote">"</span><div class="depo-stars"><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span></div><p class="depo-texto">Pedi os cookies para o casamento da minha filha e todos os convidados ficaram encantados. Lindos, saborosos e bem embalados. A Colodel superou todas as minhas expectativas!</p><div class="depo-autor"><div class="depo-avatar" style="background:linear-gradient(135deg,#D4924F,#4A5D4E)">LB</div><div><p class="depo-nome">Luciana Borges</p><p class="depo-local">Cliente · Curitiba, PR</p></div></div></div>
+          <div class="depo-card"><span class="depo-quote">"</span><div class="depo-stars"><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span><span class="depo-star">★</span></div><p class="depo-texto">Trabalho com alimentação há 15 anos e raramente encontro um produto artesanal com tanta consistência de qualidade. A Colodel entrega sempre no prazo e os doces chegam fresquinhos.</p><div class="depo-autor"><div class="depo-avatar" style="background:linear-gradient(135deg,#3d5141,#C68A53)">MA</div><div><p class="depo-nome">Marcos Albuquerque</p><p class="depo-local">Empório Natural · Porto Alegre, RS</p></div></div></div>
+        </div>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" id="carouselPrev"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="carousel-btn" id="carouselNext"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+    <div class="selos-grid reveal">
+      <div class="selo stagger-item"><span class="selo-emoji">⏳</span> Mais de 20 anos de tradição</div>
+      <div class="selo stagger-item"><span class="selo-emoji">🌿</span> Ingredientes naturais</div>
+      <div class="selo stagger-item"><span class="selo-emoji">❤️</span> Feito com amor e dedicação</div>
+      <div class="selo stagger-item"><span class="selo-emoji">📦</span> Entrega para todo Brasil</div>
+    </div>
+  </div>
+</section>
+
+<section class="chamada-final reveal" id="contato">
+  <div class="chamada-final-bg"></div>
+  <div class="chamada-final-lines">
+    <div class="cfl cfl1"></div><div class="cfl cfl2"></div><div class="cfl cfl3"></div>
+  </div>
+  <div class="chamada-final-card">
+    <span class="sec-label">Pronto para adoçar sua vida?</span>
+    <h2>Quer montar um pedido ou<br><em>abastecer o seu negócio?</em></h2>
+    <p>Fale com nossa equipe pelo WhatsApp e receba sugestões personalizadas, tabela de preços completa e condições exclusivas para parceiros.</p>
+    <div class="chamada-final-icons">
+      <div class="chamada-final-icon"><span>⚡</span> Resposta em minutos</div>
+      <div class="chamada-final-icon"><span>📋</span> Cardápio completo</div>
+      <div class="chamada-final-icon"><span>🤝</span> Sem compromisso</div>
+    </div>
+    <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Falar com a Colodel
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo-text">Col<span>o</span>del</span>
+        <p class="footer-desc">Confeitaria artesanal feita com amor e ingredientes selecionados desde 2003.</p>
+        <p class="footer-tagline">Da nossa cozinha para a sua mesa.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#">Início</a></li>
+          <li><a href="#catalogo">Cardápio</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-info">
+        <h4>Contato</h4>
+        <p>📞 (00) 00000-0000</p>
+        <p>📧 contato@colodel.com.br</p>
+        <p>📍 Campo Magro, PR</p>
+      </div>
+      <div class="footer-info">
+        <h4>Atendimento</h4>
+        <p>Segunda a Sexta: 8h às 18h</p>
+        <p>Sábado: 9h às 13h</p>
+        <p>Domingo: Fechado</p>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy"><p>© Colodel Doces Artesanais. Todos os direitos reservados.</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="wpp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+const progressBar=document.getElementById("progressBar");
+function updatePB(){const s=window.scrollY,d=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.width=(d>0?s/d*100:0)+"%"}
+window.addEventListener("scroll",updatePB,{passive:true});updatePB();
+
+const siteHeader=document.getElementById("siteHeader");
+window.addEventListener("scroll",()=>siteHeader.classList.toggle("scrolled",window.scrollY>60),{passive:true});
+
+const hamburgerBtn=document.getElementById("hamburgerBtn"),mobileMenu=document.getElementById("mobileMenu"),mobileClose=document.getElementById("mobileMenuClose");
+function openMenu(){mobileMenu.classList.add("open");hamburgerBtn.classList.add("active");document.body.style.overflow="hidden"}
+function closeMenu(){mobileMenu.classList.remove("open");hamburgerBtn.classList.remove("active");document.body.style.overflow=""}
+hamburgerBtn.addEventListener("click",()=>mobileMenu.classList.contains("open")?closeMenu():openMenu());
+mobileClose.addEventListener("click",closeMenu);
+document.querySelectorAll(".mobile-link").forEach(l=>l.addEventListener("click",closeMenu));
+
+(function(){
+  const canvas=document.getElementById("heroCanvas");if(!canvas)return;
+  const ctx=canvas.getContext("2d");let W,H,particles=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  resize();window.addEventListener("resize",()=>{resize();initP()},{passive:true});
+  class P{constructor(){this.reset()}reset(){this.x=Math.random()*W;this.y=H+10;this.r=Math.random()*2+.5;this.vx=(Math.random()-.5)*.3;this.vy=-Math.random()*.5-.15;this.life=0;this.maxLife=Math.random()*.6+.5;this.gold=Math.random()>.5;this.op=0}
+  update(){this.life+=.0025;this.x+=this.vx;this.y+=this.vy;if(this.life<.2)this.op=this.life/.2;else if(this.life>.75)this.op=1-(this.life-.75)/.25;else this.op=1;if(this.life>=this.maxLife||this.y<-10)this.reset()}
+  draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=this.gold?`rgba(201,148,58,${this.op*.55})`:`rgba(212,170,90,${this.op*.45})`;ctx.fill()}}
+  function drawConn(){for(let i=0;i<particles.length;i++){for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<110){ctx.beginPath();ctx.strokeStyle=`rgba(201,148,58,${.07*(1-dist/110)})`;ctx.lineWidth=.5;ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke()}}}}
+  function initP(){particles=[];const count=Math.min(70,Math.floor(W*H/16000));for(let i=0;i<count;i++){const p=new P();p.y=Math.random()*H;p.life=Math.random()*.5;particles.push(p)}}
+  initP();
+  function loop(){ctx.clearRect(0,0,W,H);drawConn();particles.forEach(p=>{p.update();p.draw()});requestAnimationFrame(loop)}
+  loop();
+})();
+
+(function(){
+  const bg=document.getElementById("heroBgEl");if(!bg)return;
+  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  let ticking=false;
+  function apply(){bg.style.transform=`translateY(${Math.round(window.scrollY*.22)}px)`;ticking=false}
+  window.addEventListener("scroll",function(){if(!ticking){requestAnimationFrame(apply);ticking=true}},{passive:true});
+  apply();
+})();
+
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add("visible");
+    e.target.querySelectorAll(".stagger-item").forEach((item,i)=>setTimeout(()=>item.classList.add("visible"),i*90));
+    if(e.target.querySelector("#counterYears"))startCounter();
+    io.unobserve(e.target);
+  });
+},{threshold:.07});
+document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(el=>io.observe(el));
+
+const counterEl=document.getElementById("counterYears");let counterStarted=false;
+function startCounter(){if(counterStarted||!counterEl)return;counterStarted=true;const target=20,dur=1500,start=performance.now();function tick(now){const p=Math.min((now-start)/dur,1),e=1-Math.pow(1-p,4);counterEl.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(tick);else counterEl.textContent=target}requestAnimationFrame(tick)}
+
+const catalogTabs=document.querySelectorAll(".catalog-tab"),categoryBlocks=document.querySelectorAll(".categoria-bloco");
+function resetStagger(block){block.querySelectorAll(".stagger-item").forEach((item,i)=>{item.classList.remove("visible");setTimeout(()=>item.classList.add("visible"),i*70+60)})}
+catalogTabs.forEach(tab=>{tab.addEventListener("click",()=>{const f=tab.dataset.filter;catalogTabs.forEach(t=>t.classList.remove("active"));tab.classList.add("active");catalogTabs.forEach(t=>t.classList.remove("active")); tab.classList.add("active");categoryBlocks.forEach(block=>{const match=f==="todos"||f===block.dataset.category;if(match){block.classList.add("active");resetStagger(block)}else block.classList.remove("active")})})});
+(function(){const init=document.querySelector(".catalog-tab.active")?.dataset.filter||"todos";categoryBlocks.forEach(b=>{if(init==="todos"||init===b.dataset.category)b.classList.add("active");else b.classList.remove("active")})})();
+
+(function(){
+  const track=document.getElementById("carouselTrack"),dotsC=document.getElementById("carouselDots"),prev=document.getElementById("carouselPrev"),next=document.getElementById("carouselNext");
+  if(!track)return;
+  const cards=track.querySelectorAll(".depo-card"),total=cards.length;let cur=0,timer=null;const dots=[];
+  for(let i=0;i<total;i++){const d=document.createElement("button");d.className="carousel-dot"+(i===0?" active":"");d.addEventListener("click",()=>{goTo(i);resetAuto()});dotsC.appendChild(d);dots.push(d)}
+  function goTo(idx){cur=(idx+total)%total;track.style.transform=`translateX(-${cur*100}%)`;dots.forEach((d,i)=>d.classList.toggle("active",i===cur))}
+  prev.addEventListener("click",()=>{goTo(cur-1);resetAuto()});
+  next.addEventListener("click",()=>{goTo(cur+1);resetAuto()});
+  function startAuto(){timer=setInterval(()=>goTo(cur+1),5800)}
+  function resetAuto(){clearInterval(timer);startAuto()}
+  startAuto();
+  const wrapper=document.getElementById("carousel");
+  wrapper.addEventListener("mouseenter",()=>clearInterval(timer));
+  wrapper.addEventListener("mouseleave",()=>startAuto());
+  let tx=0;
+  track.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+  track.addEventListener("touchend",e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>40){d>0?goTo(cur+1):goTo(cur-1);resetAuto()}},{passive:true});
+})();
+
+document.querySelectorAll("img[loading=lazy]").forEach(img=>{
+  img.style.opacity="0";img.style.transition="opacity .7s ease";
+  img.addEventListener("load",()=>img.style.opacity="1");
+  if(img.complete)img.style.opacity="1";
+});
+
+// GALERIA CARROSSEL JS - loop infinito suave
+(function(){
+  const track = document.querySelector('.galeria-track');
+  if(!track) return;
+  const strip = track.parentElement;
+  let pos = 0;
+  let paused = false;
+  const speed = 0.5; // px por frame
+
+  // Calcular largura total de metade (pois temos duplicatas)
+  function getHalfWidth(){
+    const items = track.querySelectorAll('.galeria-item');
+    const half = Math.floor(items.length / 2);
+    let w = 0;
+    items.forEach((item, i) => { if(i < half) w += item.offsetWidth + 12; });
+    return w;
+  }
+
+  let halfW = 0;
+  function init(){ halfW = getHalfWidth(); }
+  init();
+  window.addEventListener('resize', init);
+
+  strip.addEventListener('mouseenter', () => paused = true);
+  strip.addEventListener('mouseleave', () => paused = false);
+
+  function animate(){
+    if(!paused){
+      pos += speed;
+      if(halfW > 0 && pos >= halfW) pos = 0;
+      track.style.transform = 'translateX(-' + pos + 'px)';
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
